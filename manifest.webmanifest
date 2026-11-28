@@ -1,0 +1,9 @@
+{
+  "name": "RealPlay",
+  "short_name": "RealPlay",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "description": "Free public-domain movies and series"
+}
