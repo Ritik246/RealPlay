@@ -25,10 +25,10 @@
 <div class="modal" id="authModal"><div class="box" style="max-width:390px"><button class="close" onclick="hideModal('authModal')">✕</button><div class="logo">▶ Real<b>Play</b></div><h2>Welcome to RealPlay</h2><p class="small">This starter runs in guest mode. Local demo profile is stored on this device; secure email login needs a backend connection.</p><input class="field" id="userName" placeholder="Your name"><button class="pill" style="width:100%" onclick="localSignIn()">Continue</button><button class="ghost" style="width:100%;margin-top:14px" onclick="hideModal('authModal')">Continue as guest</button></div></div>
 <div class="modal" id="adminModal"><div class="box"><button class="close" onclick="hideModal('adminModal')">✕</button><div class="eyebrow">LOCAL DEMO ADMIN</div><h2>Manage catalogue</h2><p class="small">This prototype stores entries only in this browser. It is not a secure production admin panel. Verify India rights for the film, soundtrack, subtitles, restoration and artwork before making a title public.</p>
 <div style="background:#0d1119;border:1px solid #ffffff20;border-radius:10px;padding:13px;margin:14px 0">
-<div class="eyebrow">IMPORT FROM INTERNET ARCHIVE</div>
-<p class="small">Paste an Internet Archive item URL (archive.org/details/identifier). RealPlay will try to fetch public metadata and a thumbnail. Import does not mean the film is legally cleared in India.</p>
-<input class="field" id="importUrl" placeholder="https://archive.org/details/item_identifier">
-<button class="outline" onclick="importArchiveItem()" id="importBtn">Fetch details</button>
+<div class="eyebrow">AUTO IMPORT FROM LEGAL SOURCES</div>
+<p class="small">Paste an Internet Archive item URL or a Wikimedia Commons File page URL. RealPlay will try to fetch title, description, year, poster/thumbnail and a playable embed/video link when available. Import does not mean the film is legally cleared in India.</p>
+<input class="field" id="importUrl" placeholder="https://archive.org/details/… or commons.wikimedia.org/wiki/File:…">
+<button class="outline" onclick="importSourceItem()" id="importBtn">Fetch details + player</button>
 <div class="small" id="importStatus" style="margin-top:8px" aria-live="polite"></div>
 </div>
 <div class="eyebrow">OR ADD MANUALLY</div><input class="field" id="aTitle" placeholder="Movie / series title"><div class="row"><select class="field" id="aType"><option>Movie</option><option>Series</option></select><input class="field" id="aYear" type="number" placeholder="Year"></div><div class="row"><input class="field" id="aGenre" placeholder="Genre"><input class="field" id="aPoster" placeholder="Poster image URL"></div><textarea class="field" id="aDesc" placeholder="Description" rows="3"></textarea><input class="field" id="aVideo" placeholder="Verified permitted video URL (optional)"><input class="field" id="aRights" placeholder="Rights evidence / source URL (required)"><button class="pill" onclick="addTitle()">Add title</button><div class="admin-list" id="adminList"></div></div></div>
@@ -73,43 +73,72 @@ function render(){let q=document.getElementById('search').value.toLowerCase();le
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toggleSave(id){watch=watch.includes(id)?watch.filter(x=>x!==id):[...watch,id];persist();render();if(selected)document.getElementById('saveBtn').textContent=watch.includes(id)?'✓ In My List':'＋ My List'}
 function showDetail(id){selected=titles.find(t=>t.id===id);if(!selected)return;document.getElementById('dPoster').src=selected.poster||'';document.getElementById('dTitle').textContent=selected.title;document.getElementById('dType').textContent=selected.type.toUpperCase();document.getElementById('dMeta').textContent=(selected.year||'')+' · '+selected.genre;document.getElementById('dDesc').textContent=selected.description+'\\n\\nIndia rights status: '+(selected.indiaRightsStatus||'Review required')+'.\\n'+(selected.rights||'Rights review required before publication.');document.getElementById('saveBtn').textContent=watch.includes(id)?'✓ In My List':'＋ My List';document.getElementById('watchBtn').onclick=()=>{if(selected.embedUrl){openPlayer(selected)}else if(selected.watchUrl){window.open(selected.watchUrl,'_blank','noopener')}else alert('No source has been added for this title yet.')};document.getElementById('saveBtn').onclick=()=>toggleSave(id);showModal('detailModal')}
-function openPlayer(movie){document.getElementById('playerTitle').textContent=movie.title;document.getElementById('playerRights').textContent='Source: Internet Archive. This embedded player is provided by the source. RealPlay has not independently cleared the digital copy, soundtrack, restoration or underlying works for public streaming in India. Do not treat this title as cleared for commercial distribution.';document.getElementById('sourceLink').href=movie.watchUrl||movie.sourceUrl;document.getElementById('playerFrame').src=movie.embedUrl;showModal('playerModal')}
-function closePlayer(){document.getElementById('playerFrame').src='about:blank';hideModal('playerModal')}
+function openPlayer(movie){
+ document.getElementById('playerTitle').textContent=movie.title;
+ document.getElementById('playerRights').textContent='Source: '+(movie.sourceType||'External public source')+'. RealPlay has not independently cleared the digital copy, soundtrack, restoration or underlying works for public streaming in India. Verify rights and source terms before making this title public.';
+ document.getElementById('sourceLink').href=movie.watchUrl||movie.sourceUrl||'#';
+ const wrap=document.getElementById('playerFrameWrap');wrap.innerHTML='';
+ if(movie.playbackType==='direct-video' && movie.videoUrl){
+  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=movie.videoUrl;v.style.cssText='width:100%;height:100%;background:#000';wrap.appendChild(v);
+ }else{
+  const f=document.createElement('iframe');f.title='RealPlay embedded film player';f.src=movie.embedUrl||'about:blank';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='width:100%;height:100%;border:0';wrap.appendChild(f);
+ }
+ showModal('playerModal')
+}
+function closePlayer(){document.getElementById('playerFrameWrap').innerHTML='';hideModal('playerModal')}
 function showModal(id){document.getElementById(id).classList.add('show')}function hideModal(id){document.getElementById(id).classList.remove('show')}
 function localSignIn(){let n=document.getElementById('userName').value.trim();if(!n){alert('Enter your name');return}profile=n;localStorage.setItem('rp_profile',n);updateAccount();hideModal('authModal')}
 function updateAccount(){document.getElementById('accountBtn').textContent=profile?profile+' · Admin':'Sign in';document.getElementById('notice').textContent=profile?'Signed in locally as '+profile+'. This is a device-only demo profile.':'Browsing as guest. Your watchlist is saved on this device.'}
 document.getElementById('accountBtn').onclick=()=>{if(profile){showModal('adminModal');renderAdmin()}else showModal('authModal')};
 
-async function importArchiveItem(){
+async function importSourceItem(){
  const field=document.getElementById('importUrl'),status=document.getElementById('importStatus'),btn=document.getElementById('importBtn');
- const raw=field.value.trim();
- let u;try{u=new URL(raw)}catch(e){status.textContent='Enter a valid Internet Archive item URL.';return}
- if(!['archive.org','www.archive.org'].includes(u.hostname)||!u.pathname.startsWith('/details/')){status.textContent='For safety, this importer currently accepts only archive.org/details/ item URLs. Other sites are not imported.';return}
- const identifier=decodeURIComponent(u.pathname.split('/')[2]||'').split('?')[0];
- if(!identifier){status.textContent='Could not read the Archive item identifier.';return}
+ const raw=field.value.trim();let u;
+ try{u=new URL(raw)}catch(e){status.textContent='Enter a valid source page URL.';return}
  btn.disabled=true;status.textContent='Fetching public metadata…';
  try{
-  const res=await fetch('https://archive.org/metadata/'+encodeURIComponent(identifier));
-  if(!res.ok)throw new Error('Archive metadata request failed ('+res.status+').');
-  const data=await res.json(),m=data.metadata||{};
-  if(!m.title)throw new Error('This item has no readable title metadata.');
-  const files=Array.isArray(data.files)?data.files:[];
-  const hasVideo=files.some(f=>/\.mp4$/i.test(f.name||'') && !String(f.source||'').includes('metadata'));
-  const poster='https://archive.org/services/img/'+encodeURIComponent(identifier);
-  document.getElementById('aTitle').value=m.title||'';
-  document.getElementById('aYear').value=(String(m.year||m.date||'').match(/\b(18|19|20)\d{2}\b/)||[])[0]||'';
-  document.getElementById('aGenre').value=Array.isArray(m.subject)?m.subject.slice(0,2).join(', '):(m.subject||'Classic');
-  document.getElementById('aDesc').value=String(m.description||'Imported metadata from Internet Archive.').replace(/<[^>]*>/g,' ').slice(0,1200);
-  document.getElementById('aPoster').value=poster;
-  document.getElementById('aVideo').value='';
-  document.getElementById('aRights').value='Source item: https://archive.org/details/'+identifier+' . INDIA RIGHTS STATUS: REVIEW REQUIRED. Verify the film copyright term under Indian law, underlying works, soundtrack, restoration, digital copy licence, artwork rights and Internet Archive item terms before publishing.';
-  window.pendingArchiveImport={identifier,source:'https://archive.org/details/'+identifier,embed:hasVideo?'https://archive.org/embed/'+encodeURIComponent(identifier):'',hasVideo};
-  status.textContent='Metadata loaded: '+m.title+'. '+(hasVideo?'MP4 file detected; embedded playback link prepared.':'No MP4 file detected; title will be added without playback.')+' Check all fields and India rights before adding.';
- }catch(err){status.textContent='Import failed: '+err.message+' You can still add the title manually with a permitted source.'}
+  let item;
+  if(['archive.org','www.archive.org'].includes(u.hostname) && u.pathname.startsWith('/details/')){
+   const identifier=decodeURIComponent(u.pathname.split('/')[2]||'').split('?')[0];
+   if(!identifier)throw new Error('Could not read the Internet Archive identifier.');
+   const res=await fetch('https://archive.org/metadata/'+encodeURIComponent(identifier));
+   if(!res.ok)throw new Error('Internet Archive metadata request failed ('+res.status+').');
+   const data=await res.json(),m=data.metadata||{},files=Array.isArray(data.files)?data.files:[];
+   if(!m.title)throw new Error('This Archive item has no readable title metadata.');
+   const playable=files.find(f=>/\.(mp4|ogv|webm)$/i.test(f.name||'') && !String(f.source||'').includes('metadata'));
+   item={title:m.title,year:(String(m.year||m.date||'').match(/\b(18|19|20)\d{2}\b/)||[])[0]||'',genre:Array.isArray(m.subject)?m.subject.slice(0,2).join(', '):(m.subject||'Classic'),description:String(m.description||'Imported metadata from Internet Archive.').replace(/<[^>]*>/g,' ').slice(0,1200),poster:'https://archive.org/services/img/'+encodeURIComponent(identifier),source:'https://archive.org/details/'+identifier,watch:'https://archive.org/details/'+identifier,embed:playable?'https://archive.org/embed/'+encodeURIComponent(identifier):'',video:'',playbackType:'iframe',sourceType:'Internet Archive',identifier};
+  }else if(u.hostname==='commons.wikimedia.org' && u.pathname.startsWith('/wiki/File:')){
+   const fileTitle=decodeURIComponent(u.pathname.slice('/wiki/'.length)).replace(/_/g,' ');
+   const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&titles='+encodeURIComponent(fileTitle)+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600';
+   const res=await fetch(api);if(!res.ok)throw new Error('Wikimedia Commons metadata request failed ('+res.status+').');
+   const data=await res.json(),pages=data.query&&data.query.pages||{},page=Object.values(pages)[0],info=page&&page.imageinfo&&page.imageinfo[0];
+   if(!info)throw new Error('Commons file metadata was not found.');
+   const meta=info.extmetadata||{},plain=k=>String(meta[k]&&meta[k].value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim();
+   const video=/\.(mp4|webm|ogv)$/i.test(info.url||'');
+   item={title:page.title.replace(/^File:/,''),year:(plain('Date').match(/\b(18|19|20)\d{2}\b/)||[])[0]||'',genre:'Public media',description:(plain('ImageDescription')||plain('ObjectName')||'Imported from Wikimedia Commons.').slice(0,1200),poster:info.thumburl||info.url,source:u.href,watch:u.href,embed:'',video:video?info.url:'',playbackType:video?'direct-video':'none',sourceType:'Wikimedia Commons',identifier:page.title};
+   if(!video)throw new Error('This Commons file is not a supported video (MP4, WebM or OGV). It may still be used as artwork, but no player link was added.');
+  }else{
+   throw new Error('Supported sources: archive.org/details/… and commons.wikimedia.org/wiki/File:… . Other sites are not imported.');
+  }
+  document.getElementById('aTitle').value=item.title||'';
+  document.getElementById('aYear').value=item.year||'';
+  document.getElementById('aGenre').value=Array.isArray(item.genre)?item.genre.join(', '):(item.genre||'Classic');
+  document.getElementById('aDesc').value=item.description||'';
+  document.getElementById('aPoster').value=item.poster||'';
+  document.getElementById('aVideo').value=item.video||'';
+  document.getElementById('aRights').value='Source item: '+item.source+'. INDIA RIGHTS STATUS: REVIEW REQUIRED. Verify film/video copyright, underlying works, soundtrack, restoration, digital file licence, poster/artwork rights and source terms before publishing or streaming.';
+  window.pendingSourceImport=item;
+  status.textContent='Details loaded: '+item.title+'. '+(item.embed||item.video?'Playable source detected; player link prepared.':'No supported playable video found; details only.')+' Check fields and rights before Add title.';
+ }catch(err){status.textContent='Import failed: '+err.message+' If browser access is blocked, use manual fields or a server-side metadata proxy.'}
  finally{btn.disabled=false}
 }
-
-function addTitle(){let title=document.getElementById('aTitle').value.trim(),rights=document.getElementById('aRights').value.trim();if(!title||!rights){alert('Title and rights evidence are required.');return}let pending=window.pendingArchiveImport||null;let t={id:'custom'+Date.now(),title,year:Number(document.getElementById('aYear').value)||'',type:document.getElementById('aType').value,genre:document.getElementById('aGenre').value||'Classic',description:document.getElementById('aDesc').value,poster:document.getElementById('aPoster').value,video:document.getElementById('aVideo').value,rights,sourceUrl:pending?pending.source:'',watchUrl:pending?pending.source:'',embedUrl:pending?pending.embed:'',archiveId:pending?pending.identifier:'',indiaRightsStatus:'Review required'};titles.unshift(t);persist();render();renderAdmin();['aTitle','aYear','aGenre','aPoster','aDesc','aVideo','aRights','importUrl'].forEach(id=>document.getElementById(id).value='');window.pendingArchiveImport=null;document.getElementById('importStatus').textContent=''}
+function addTitle(){
+ let title=document.getElementById('aTitle').value.trim(),rights=document.getElementById('aRights').value.trim();
+ if(!title||!rights){alert('Title and rights evidence are required.');return}
+ let p=window.pendingSourceImport||null;
+ let t={id:'custom'+Date.now(),title,year:Number(document.getElementById('aYear').value)||'',type:document.getElementById('aType').value,genre:document.getElementById('aGenre').value||'Classic',description:document.getElementById('aDesc').value,poster:document.getElementById('aPoster').value,video:document.getElementById('aVideo').value,videoUrl:p?p.video:'',playbackType:p?p.playbackType:'none',sourceType:p?p.sourceType:'Manually added',rights,sourceUrl:p?p.source:'',watchUrl:p?p.watch:'',embedUrl:p?p.embed:'',archiveId:p&&p.sourceType==='Internet Archive'?p.identifier:'',indiaRightsStatus:'Review required'};
+ titles.unshift(t);persist();render();renderAdmin();['aTitle','aYear','aGenre','aPoster','aDesc','aVideo','aRights','importUrl'].forEach(id=>document.getElementById(id).value='');window.pendingSourceImport=null;document.getElementById('importStatus').textContent='';
+}
 function renderAdmin(){document.getElementById('adminList').innerHTML=titles.filter(t=>!t.id.startsWith('sample')).map(t=>`<div class="admin-item"><span>${esc(t.title)} · ${esc(t.type)}</span><button class="outline" onclick="deleteTitle('${t.id}')">Delete</button></div>`).join('')||'<p class="small">No custom titles yet.</p>'}
 function deleteTitle(id){titles=titles.filter(t=>t.id!==id);watch=watch.filter(x=>x!==id);persist();render();renderAdmin()}
 updateAccount();render();
