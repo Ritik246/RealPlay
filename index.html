@@ -1,188 +1,505 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b10"><meta name="description" content="RealPlay — discover timeless cinema.">
-<link rel="manifest" href="manifest.webmanifest"><title>RealPlay — Stories Worth Watching</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root{--bg:#090b10;--panel:#151923;--muted:#a1a6b3;--red:#e83e4d;--line:#ffffff18}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f6f8;font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b10ed;backdrop-filter:blur(14px);z-index:5}.logo{display:flex;gap:9px;align-items:center;color:#fff;text-decoration:none;font:800 23px Manrope}.logo b{color:var(--red)}.playmark{width:32px;height:32px;background:var(--red);border-radius:10px;display:grid;place-items:center}.nav{display:flex;gap:22px}.nav button,.ghost{background:none;border:0;color:#b4b8c2;font-size:13px}.nav button.active,.nav button:hover{color:white}.actions{display:flex;gap:10px;align-items:center}.search{background:#191d27;border:1px solid #303543;border-radius:22px;padding:9px 13px;color:#9da3b1;width:min(220px,32vw)}.search input{width:85%;background:none;border:0;outline:0;color:white}.pill{border:0;background:var(--red);color:white;border-radius:9px;padding:10px 15px;font-weight:700;font-size:12px}.outline{background:#ffffff0c;border:1px solid #ffffff30;color:#fff;border-radius:9px;padding:10px 14px;font-size:12px}.hero{min-height:420px;padding:65px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 45%,#77333f 0,#2b1c29 28%,transparent 60%),linear-gradient(90deg,#090b10 0%,#090b10e8 48%,#090b1060)}.hero:after{content:'RP';position:absolute;right:12%;font:800 clamp(150px,30vw,330px) Manrope;color:#ffffff09;letter-spacing:-20px}.hero-copy{position:relative;z-index:1;max-width:540px}.eyebrow{font-size:10px;letter-spacing:2px;color:#f16a75;font-weight:700}.hero h1{font:800 clamp(48px,7vw,78px)/.98 Manrope;letter-spacing:-4px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--red)}.hero p{color:#b0b3bd;line-height:1.7;max-width:390px;font-size:14px}.buttons{display:flex;gap:10px;margin-top:24px}.subline{font-size:10px;color:#818794;margin-top:24px}.content{padding:40px 5% 70px;max-width:1500px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:end}.heading h2{font:800 27px Manrope;margin:7px 0 0}.count{font-size:10px;letter-spacing:1.5px;color:#858b99}.filters{display:flex;gap:8px;overflow:auto;padding:20px 0}.chip{border:1px solid #343946;background:#171b25;color:#aeb3bf;border-radius:20px;padding:8px 15px;font-size:12px;white-space:nowrap}.chip.active{background:var(--red);border-color:var(--red);color:white}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 15px}.card{min-width:0;cursor:pointer}.poster{position:relative;aspect-ratio:2/3;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#352333,#141923);display:grid;place-items:center}.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.poster .fallback{font:800 25px Manrope;text-align:center;padding:12px;color:#ffffffa0}.tag{position:absolute;top:8px;left:8px;background:#090b10c9;border:1px solid #ffffff2c;border-radius:5px;padding:5px 7px;font-size:9px}.save{position:absolute;right:8px;top:8px;background:#090b10c9;border:1px solid #ffffff45;color:white;border-radius:50%;width:30px;height:30px}.card h3{font:700 13px Manrope;margin:9px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:#969ba8;font-size:10px}.empty{padding:55px 10px;text-align:center;color:#969ba8}.notice{text-align:center;color:#818795;font-size:11px;padding:0 15px 30px}.footer{border-top:1px solid var(--line);padding:24px 5%;color:#858b98;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;place-items:center;padding:16px}.modal.show{display:grid}.box{background:#171b25;border:1px solid #ffffff22;border-radius:15px;width:min(680px,100%);max-height:90vh;overflow:auto;position:relative;padding:24px}.close{position:absolute;right:12px;top:12px;border:0;background:#303542;color:white;border-radius:50%;width:32px;height:32px}.detail{display:grid;grid-template-columns:190px 1fr;gap:22px}.detail img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}.detail h2{font:800 26px Manrope;margin:10px 0}.detail p{font-size:13px;line-height:1.7;color:#b5bac5}.small{font-size:10px;color:#9399a6}.field{display:block;width:100%;margin:9px 0;padding:12px;background:#0c0f16;border:1px solid #353b49;border-radius:8px;color:white}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.admin-list{display:grid;gap:8px;margin-top:15px}.admin-item{display:flex;justify-content:space-between;align-items:center;background:#0d1119;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hidden{display:none!important}
-@media(max-width:950px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.modal .box{max-height:94vh}.playerFrameWrap{aspect-ratio:16/9}.top{padding:0 14px;height:62px}.nav{display:none}.search{width:36vw;padding:8px}.search input{width:80%}.hero{min-height:390px;padding:50px 23px}.hero h1{font-size:56px}.content{padding:32px 15px 55px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.heading h2{font-size:23px}.detail{grid-template-columns:105px 1fr;gap:14px}.detail h2{font-size:20px}.box{padding:19px}.footer{display:block;line-height:1.8}}@media(max-width:370px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:48px}}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="RealPlay — discover cinema and series.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>RealPlay — Stories Worth Watching</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+    :root{--bg:#090b10;--panel:#151923;--muted:#a1a6b3;--red:#e83e4d;--line:#ffffff18}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#f6f6f8;font-family:'DM Sans',sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b10ed;backdrop-filter:blur(14px);z-index:5}
+    .logo{display:flex;gap:9px;align-items:center;color:#fff;text-decoration:none;font:800 23px Manrope}
+    .logo b{color:var(--red)}
+    .playmark{width:32px;height:32px;background:var(--red);border-radius:10px;display:grid;place-items:center}
+    .nav{display:flex;gap:22px}
+    .nav button,.ghost{background:none;border:0;color:#b4b8c2;font-size:13px}
+    .nav button.active,.nav button:hover,.ghost:hover{color:white}
+    .actions{display:flex;gap:10px;align-items:center}
+    .search{background:#191d27;border:1px solid #303543;border-radius:22px;padding:9px 13px;color:#9da3b1;width:min(220px,32vw);display:flex;align-items:center;gap:6px}
+    .search input{width:100%;background:none;border:0;outline:0;color:white}
+    .pill{border:0;background:var(--red);color:white;border-radius:9px;padding:10px 15px;font-weight:700;font-size:12px}
+    .outline{background:#ffffff0c;border:1px solid #ffffff30;color:#fff;border-radius:9px;padding:10px 14px;font-size:12px}
+    .hero{min-height:400px;padding:60px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 45%,#77333f 0,#2b1c29 28%,transparent 60%),linear-gradient(90deg,#090b10 0%,#090b10e8 48%,#090b1060)}
+    .hero:after{content:'RP';position:absolute;right:12%;font:800 clamp(150px,30vw,330px) Manrope;color:#ffffff09;letter-spacing:-20px;pointer-events:none}
+    .hero-copy{position:relative;z-index:1;max-width:540px}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:#f16a75;font-weight:700}
+    .hero h1{font:800 clamp(48px,7vw,78px)/.98 Manrope;letter-spacing:-4px;margin:18px 0}
+    .hero h1 em{font-style:normal;color:var(--red)}
+    .hero p{color:#b0b3bd;line-height:1.7;max-width:410px;font-size:14px}
+    .buttons{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+    .subline{font-size:10px;color:#818794;margin-top:24px}
+    .content{padding:40px 5% 70px;max-width:1500px;margin:auto}
+    .heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+    .heading h2{font:800 27px Manrope;margin:7px 0 0}
+    .count{font-size:10px;letter-spacing:1.5px;color:#858b99}
+    .filters{display:flex;gap:8px;overflow:auto;padding:20px 0}
+    .chip{border:1px solid #343946;background:#171b25;color:#aeb3bf;border-radius:20px;padding:8px 15px;font-size:12px;white-space:nowrap}
+    .chip.active{background:var(--red);border-color:var(--red);color:white}
+    .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 15px}
+    .card{min-width:0;cursor:pointer}
+    .poster{position:relative;aspect-ratio:2/3;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#352333,#141923);display:grid;place-items:center}
+    .poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .poster .fallback{font:800 22px Manrope;text-align:center;padding:12px;color:#ffffffa0}
+    .tag{position:absolute;top:8px;left:8px;background:#090b10c9;border:1px solid #ffffff2c;border-radius:5px;padding:5px 7px;font-size:9px;text-transform:uppercase}
+    .save{position:absolute;right:8px;top:8px;background:#090b10c9;border:1px solid #ffffff45;color:white;border-radius:50%;width:30px;height:30px}
+    .card h3{font:700 13px Manrope;margin:9px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .meta{color:#969ba8;font-size:10px}
+    .empty{padding:55px 10px;text-align:center;color:#969ba8}
+    .notice{text-align:center;color:#818795;font-size:11px;padding:0 15px 30px}
+    .footer{border-top:1px solid var(--line);padding:24px 5%;color:#858b98;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;place-items:center;padding:16px}
+    .modal.show{display:grid}
+    .box{background:#171b25;border:1px solid #ffffff22;border-radius:15px;width:min(700px,100%);max-height:90vh;overflow:auto;position:relative;padding:24px}
+    .close{position:absolute;right:12px;top:12px;border:0;background:#303542;color:white;border-radius:50%;width:32px;height:32px}
+    .detail{display:grid;grid-template-columns:190px 1fr;gap:22px}
+    .detail img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#0c0f16}
+    .detail h2{font:800 26px Manrope;margin:10px 0}
+    .detail p{font-size:13px;line-height:1.7;color:#b5bac5}
+    .small{font-size:11px;color:#9399a6}
+    .field{display:block;width:100%;margin:9px 0;padding:11px 12px;background:#0c0f16;border:1px solid #353b49;border-radius:8px;color:white}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .row>*{flex:1;min-width:140px}
+    .admin-list{display:grid;gap:8px;margin-top:15px}
+    .admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d1119;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px}
+    .playerFrameWrap{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;margin-top:12px}
+    .playerFrameWrap video,.playerFrameWrap iframe{width:100%;height:100%;border:0;display:block}
+    .hidden{display:none!important}
+    @media(max-width:950px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:650px){
+      .modal .box{max-height:94vh;padding:18px}
+      .detail{grid-template-columns:1fr}
+      .top{padding:0 14px;height:62px}
+      .nav{display:none}
+      .search{width:36vw;padding:8px}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>
+</head>
 <body>
-<header class="top"><a class="logo" href="#" onclick="resetHome()"><span class="playmark">▶</span>Real<b>Play</b></a>
-<nav class="nav"><button class="active" data-filter="All">Home</button><button data-filter="Movie">Movies</button><button data-filter="Series">Series</button><button data-filter="My List">My List</button></nav>
-<div class="actions"><label class="search">⌕ <input id="search" placeholder="Search"></label><button class="outline" id="accountBtn">Sign in</button></div></header>
-<section class="hero"><div class="hero-copy"><div class="eyebrow">✦ FREE CLASSIC CINEMA</div><h1>Stories worth<br><em>watching.</em></h1><p>Discover timeless movies and series. Explore classic film records and source links. Playback availability and India rights are checked title by title.</p><div class="buttons"><button class="pill" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">▶ Explore library</button><button class="outline" onclick="setFilter('Movie')">Browse movies</button></div><div class="subline">● Guest browsing &nbsp; ● Personal watchlist &nbsp; ● India rights review</div></div></section>
-<main class="content" id="library"><div class="heading"><div><div class="eyebrow">CURATED FOR YOU</div><h2 id="sectionTitle">Explore the collection</h2></div><span class="count" id="count"></span></div><div class="filters"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Movie">Movies</button><button class="chip" data-filter="Series">Series</button><button class="chip" data-filter="My List">My List</button><button class="chip" data-filter="Action">Action</button><button class="chip" data-filter="Comedy">Comedy</button><button class="chip" data-filter="Horror">Horror</button><button class="chip" data-filter="Documentary">Documentary</button></div><div class="grid" id="grid"></div><div class="empty hidden" id="empty">No titles found. Try another search or category.</div></main>
-<div class="notice" id="notice">Browsing as guest. Your watchlist is saved on this device.</div>
-<footer class="footer"><strong class="logo">▶ Real<b>Play</b></strong><span>20 classic-film candidates. India rights, digital-copy terms, restorations, music and artwork must be cleared title by title before public streaming.</span><span>© 2026 RealPlay</span></footer>
+  <header class="top">
+    <a class="logo" href="#top" onclick="setSection('all')">
+      <span class="playmark">▶</span>
+      <span>Real<b>Play</b></span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <button class="active" data-sec="all" onclick="setSection('all')">Home</button>
+      <button data-sec="movie" onclick="setSection('movie')">Movies</button>
+      <button data-sec="series" onclick="setSection('series')">Series</button>
+      <button data-sec="watchlist" onclick="setSection('watchlist')">My List</button>
+    </nav>
+    <div class="actions">
+      <div class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search titles..." oninput="renderCatalogue()">
+      </div>
+      <button class="outline" id="adminBtn" onclick="openAdminModal()">Admin</button>
+    </div>
+  </header>
 
-<div class="modal" id="detailModal"><div class="box"><button class="close" onclick="hideModal('detailModal')">✕</button><div class="detail"><img id="dPoster" alt=""><div><div class="eyebrow" id="dType"></div><h2 id="dTitle"></h2><div class="meta" id="dMeta"></div><p id="dDesc"></p><div class="buttons"><button class="pill" id="watchBtn">▶ Watch now</button><button class="outline" id="saveBtn">＋ My List</button></div><p class="small">A source player is embedded where a specific archive item is configured. This catalogue is not legal clearance for streaming in India.</p></div></div></div></div>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div class="eyebrow">CUSTOM CATALOGUE &amp; DIRECT STREAMING</div>
+      <h1>Stories worth <em>watching.</em></h1>
+      <p>Manage movies and series with direct stream or embed URLs via Supabase. Catalogue is ready for your own titles.</p>
+      <div class="buttons">
+        <button class="pill" onclick="document.getElementById('catalogueSection').scrollIntoView({behavior:'smooth'})">▶ Browse catalogue</button>
+        <button class="outline" onclick="openAdminModal()">+ Add movie / series</button>
+      </div>
+      <div class="subline" id="statusLine">Catalogue empty — add titles from Admin.</div>
+    </div>
+  </section>
 
-<div class="modal" id="playerModal"><div class="box" style="width:min(900px,100%);padding:12px"><button class="close" onclick="closePlayer()">✕</button><div style="padding:36px 6px 10px"><div class="eyebrow" id="playerLabel">REALPLAY PLAYER</div><h2 id="playerTitle" style="margin:6px 0 12px;font:800 20px Manrope"></h2><div id="playerFrameWrap" style="aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden"><iframe id="playerFrame" title="RealPlay embedded film player" src="about:blank" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe></div><p class="small" id="playerRights" style="line-height:1.6"></p><a id="sourceLink" class="outline" target="_blank" rel="noopener">Open source page</a></div></div></div>
+  <main class="content" id="catalogueSection">
+    <div class="heading">
+      <div>
+        <div class="eyebrow">LIBRARY</div>
+        <h2 id="sectionTitle">All Titles</h2>
+      </div>
+      <div class="count" id="resultCount">0 TITLES</div>
+    </div>
 
-<div class="modal" id="authModal"><div class="box" style="max-width:390px"><button class="close" onclick="hideModal('authModal')">✕</button><div class="logo">▶ Real<b>Play</b></div><h2>Admin sign in</h2><p class="small">Use the email and password created in Supabase Authentication. Only an approved admin account can manage the catalogue.</p><input class="field" id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"><button class="pill" style="width:100%" onclick="secureSignIn()">Sign in</button><div class="small" id="authStatus" style="margin-top:10px" aria-live="polite"></div><button class="ghost" style="width:100%;margin-top:14px" onclick="hideModal('authModal')">Continue as guest</button></div></div>
-<div class="modal" id="adminModal"><div class="box"><button class="close" onclick="hideModal('adminModal')">✕</button><div class="eyebrow">SUPABASE ADMIN</div><h2>Manage catalogue</h2><button class="outline" onclick="secureSignOut()">Sign out</button><p class="small">Changes are saved to the shared Supabase catalogue. Only approved admin accounts can write. Verify India rights for the film, soundtrack, subtitles, restoration and artwork before making a title public.</p>
-<div style="background:#0d1119;border:1px solid #ffffff20;border-radius:10px;padding:13px;margin:14px 0">
-<div class="eyebrow">AUTO IMPORT FROM LEGAL SOURCES</div>
-<p class="small">Paste an Internet Archive item URL or a Wikimedia Commons File page URL. RealPlay will try to fetch title, description, year, poster/thumbnail and a playable embed/video link when available. Import does not mean the film is legally cleared in India.</p>
-<input class="field" id="importUrl" placeholder="https://archive.org/details/… or commons.wikimedia.org/wiki/File:…">
-<button class="outline" onclick="importSourceItem()" id="importBtn">Fetch details + player</button>
-<div class="small" id="importStatus" style="margin-top:8px" aria-live="polite"></div>
-</div>
-<div class="eyebrow">OR ADD MANUALLY</div><input class="field" id="aTitle" placeholder="Movie / series title"><div class="row"><select class="field" id="aType"><option>Movie</option><option>Series</option></select><input class="field" id="aYear" type="number" placeholder="Year"></div><div class="row"><input class="field" id="aGenre" placeholder="Genre"><input class="field" id="aPoster" placeholder="Poster image URL"></div><textarea class="field" id="aDesc" placeholder="Description" rows="3"></textarea><input class="field" id="aVideo" placeholder="Verified permitted video URL (optional)"><input class="field" id="aRights" placeholder="Rights evidence / source URL (required)"><button class="pill" id="saveTitleBtn" onclick="addTitle()">Add title</button> <button class="outline" onclick="removeDuplicates()">Remove duplicates</button><button class="ghost hidden" id="cancelEditBtn" onclick="cancelEdit()">Cancel edit</button><div class="admin-list" id="adminList"></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const seed=[
-{"id": "general1926", "title": "The General", "year": 1926, "type": "Movie", "genre": "Adventure", "description": "Buster Keaton’s silent railway comedy.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The_general_movie_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20General", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/details/TheGeneral", "embedUrl": "https://archive.org/embed/TheGeneral", "indiaRightsStatus": "Review required", "archiveId": "TheGeneral"},
-{"id": "goldrush1925", "title": "The Gold Rush", "year": 1925, "type": "Movie", "genre": "Comedy", "description": "Charlie Chaplin’s Klondike-era silent comedy.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_rush_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Gold%20Rush", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Gold%20Rush", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "phantom1925", "title": "The Phantom of the Opera", "year": 1925, "type": "Movie", "genre": "Horror", "description": "A masked figure haunts the Paris Opera House.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Phantom_of_the_opera_1925_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Phantom%20of%20the%20Opera", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Phantom%20of%20the%20Opera", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "nosferatu1922", "title": "Nosferatu", "year": 1922, "type": "Movie", "genre": "Horror", "description": "F. W. Murnau’s expressionist vampire film.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Nosferatu.jpg", "sourceUrl": "https://archive.org/search?query=Nosferatu", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Nosferatu", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "kid1921", "title": "The Kid", "year": 1921, "type": "Movie", "genre": "Comedy", "description": "Charlie Chaplin’s Tramp cares for an abandoned child.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kid_1921_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Kid", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Kid", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "caligari1920", "title": "The Cabinet of Dr. Caligari", "year": 1920, "type": "Movie", "genre": "Horror", "description": "A hypnotist and his somnambulist become the centre of a disturbing mystery.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Das_Cabinet_des_Dr._Caligari_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Cabinet%20of%20Dr.%20Caligari", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Cabinet%20of%20Dr.%20Caligari", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "sherlockjr1924", "title": "Sherlock Jr.", "year": 1924, "type": "Movie", "genre": "Comedy", "description": "A projectionist dreams himself into the film he is screening.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Sherlock_Jr_poster.jpg", "sourceUrl": "https://archive.org/search?query=Sherlock%20Jr.", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Sherlock%20Jr.", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "safetylast1923", "title": "Safety Last!", "year": 1923, "type": "Movie", "genre": "Comedy", "description": "A young man takes a risky job in a department store.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Safety_Last_poster.jpg", "sourceUrl": "https://archive.org/search?query=Safety%20Last!", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Safety%20Last!", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "cameraman1928", "title": "The Cameraman", "year": 1928, "type": "Movie", "genre": "Comedy", "description": "A would-be newsreel cameraman tries to impress a woman.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Cameraman_1928_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Cameraman", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Cameraman", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "steamboat1928", "title": "Steamboat Bill, Jr.", "year": 1928, "type": "Movie", "genre": "Comedy", "description": "A riverboat captain’s son returns home and faces a storm.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Steamboat_Bill_Jr_poster.jpg", "sourceUrl": "https://archive.org/search?query=Steamboat%20Bill,%20Jr.", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Steamboat%20Bill,%20Jr.", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "phantomcarriage1921", "title": "The Phantom Carriage", "year": 1921, "type": "Movie", "genre": "Drama", "description": "A supernatural carriage brings a man face to face with his past.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Korkarlen_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Phantom%20Carriage", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Phantom%20Carriage", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "tripmoon1902", "title": "A Trip to the Moon", "year": 1902, "type": "Movie", "genre": "Sci-Fi", "description": "Georges Méliès’ pioneering fantasy voyage to the Moon.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Voyage_dans_la_Lune.jpg", "sourceUrl": "https://archive.org/search?query=A%20Trip%20to%20the%20Moon", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=A%20Trip%20to%20the%20Moon", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "golem1920", "title": "The Golem: How He Came into the World", "year": 1920, "type": "Movie", "genre": "Horror", "description": "A clay figure is brought to life in medieval Prague.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Der_Golem_wie_er_in_die_Welt_kam_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Golem:%20How%20He%20Came%20into%20the%20World", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Golem:%20How%20He%20Came%20into%20the%20World", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "metropolis1927", "title": "Metropolis", "year": 1927, "type": "Movie", "genre": "Sci-Fi", "description": "A futuristic city is divided between wealthy rulers and workers.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Metropolis_(1927_film)_poster.jpg", "sourceUrl": "https://archive.org/search?query=Metropolis", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Metropolis", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "battleship1925", "title": "Battleship Potemkin", "year": 1925, "type": "Movie", "genre": "Drama", "description": "A landmark silent film depicting a naval mutiny.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Battleship_Potemkin_poster.jpg", "sourceUrl": "https://archive.org/search?query=Battleship%20Potemkin", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Battleship%20Potemkin", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "manmoviecamera1929", "title": "Man with a Movie Camera", "year": 1929, "type": "Movie", "genre": "Documentary", "description": "A city symphony exploring everyday life through experimental cinema.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Man_with_a_Movie_Camera_poster.jpg", "sourceUrl": "https://archive.org/search?query=Man%20with%20a%20Movie%20Camera", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Man%20with%20a%20Movie%20Camera", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "lastlaugh1924", "title": "The Last Laugh", "year": 1924, "type": "Movie", "genre": "Drama", "description": "A hotel doorman faces a sudden reversal of fortune.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Der_letzte_Mann_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Last%20Laugh", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Last%20Laugh", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "crowd1928", "title": "The Crowd", "year": 1928, "type": "Movie", "genre": "Drama", "description": "An ordinary man searches for meaning in a vast modern city.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Crowd_1928_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Crowd", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Crowd", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "sunrise1927", "title": "Sunrise: A Song of Two Humans", "year": 1927, "type": "Movie", "genre": "Drama", "description": "A farmer’s marriage is tested by a city visitor.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_A_Song_of_Two_Humans_poster.jpg", "sourceUrl": "https://archive.org/search?query=Sunrise:%20A%20Song%20of%20Two%20Humans", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=Sunrise:%20A%20Song%20of%20Two%20Humans", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""},
-{"id": "passionjoan1928", "title": "The Passion of Joan of Arc", "year": 1928, "type": "Movie", "genre": "Drama", "description": "A silent historical drama centred on Joan’s trial.", "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Passion_de_Jeanne_d%27Arc_poster.jpg", "sourceUrl": "https://archive.org/search?query=The%20Passion%20of%20Joan%20of%20Arc", "rights": "India screening: not cleared. Release year is before 1966, so the film-copyright term may have expired under Section 26 if the first-publication year is confirmed. Separate underlying works, soundtrack, restoration and this digital copy require independent review.", "watchUrl": "https://archive.org/search?query=The%20Passion%20of%20Joan%20of%20Arc", "embedUrl": "", "indiaRightsStatus": "Review required", "archiveId": ""}
-];
-let titles=JSON.parse(localStorage.getItem('rp_titles')||'null');
-if(!titles || localStorage.getItem('rp_catalog_version')!=='3'){
-  const custom=(titles||[]).filter(t=>String(t.id).startsWith('custom'));
-  titles=[...seed,...custom];
-  localStorage.setItem('rp_titles',JSON.stringify(titles));
-  localStorage.setItem('rp_catalog_version','3');
-}
-let watch=JSON.parse(localStorage.getItem('rp_watch')||'[]');
-let filter='All',selected=null,profile=localStorage.getItem('rp_profile')||'',editingId=null;
-function persist(){localStorage.setItem('rp_titles',JSON.stringify(titles));localStorage.setItem('rp_watch',JSON.stringify(watch))}
-function setFilter(f){filter=f;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));document.getElementById('sectionTitle').textContent=f==='All'?'Explore the collection':f==='My List'?'Your watchlist':f==='Movie'?'Movies':f==='Series'?'Series':f+' movies';render();document.getElementById('library').scrollIntoView({behavior:'smooth'})}
-function resetHome(){setFilter('All')}
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
-document.getElementById('search').addEventListener('input',render);
-function render(){let q=document.getElementById('search').value.toLowerCase();let list=titles.filter(t=>(filter==='All'||(filter==='My List'?watch.includes(t.id):['Movie','Series'].includes(filter)?t.type===filter:t.genre.toLowerCase()===filter.toLowerCase()))&&(`${t.title} ${t.genre} ${t.year}`.toLowerCase().includes(q)));document.getElementById('count').textContent=list.length+' TITLES';document.getElementById('empty').classList.toggle('hidden',!!list.length);document.getElementById('grid').innerHTML=list.map(t=>`<article class="card" onclick="showDetail('${t.id}')"><div class="poster">${t.poster?`<img src="${esc(t.poster)}" onerror="this.remove()">`:''}<div class="fallback">${esc(t.title)}</div><span class="tag">${t.type} · Rights review</span><button class="save" onclick="event.stopPropagation();toggleSave('${t.id}')">${watch.includes(t.id)?'✓':'+'}</button></div><h3>${esc(t.title)}</h3><div class="meta">${t.year||'Classic'} · ${esc(t.genre||'Film')}</div></article>`).join('')}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toggleSave(id){watch=watch.includes(id)?watch.filter(x=>x!==id):[...watch,id];persist();render();if(selected)document.getElementById('saveBtn').textContent=watch.includes(id)?'✓ In My List':'＋ My List'}
-function showDetail(id){selected=titles.find(t=>t.id===id);if(!selected)return;document.getElementById('dPoster').src=selected.poster||'';document.getElementById('dTitle').textContent=selected.title;document.getElementById('dType').textContent=selected.type.toUpperCase();document.getElementById('dMeta').textContent=(selected.year||'')+' · '+selected.genre;document.getElementById('dDesc').textContent=selected.description+'\\n\\nIndia rights status: '+(selected.indiaRightsStatus||'Review required')+'.\\n'+(selected.rights||'Rights review required before publication.');document.getElementById('saveBtn').textContent=watch.includes(id)?'✓ In My List':'＋ My List';document.getElementById('watchBtn').onclick=()=>{if(selected.embedUrl){openPlayer(selected)}else if(selected.watchUrl){window.open(selected.watchUrl,'_blank','noopener')}else alert('No source has been added for this title yet.')};document.getElementById('saveBtn').onclick=()=>toggleSave(id);showModal('detailModal')}
-function openPlayer(movie){
- document.getElementById('playerTitle').textContent=movie.title;
- document.getElementById('playerRights').textContent='Source: '+(movie.sourceType||'External public source')+'. RealPlay has not independently cleared the digital copy, soundtrack, restoration or underlying works for public streaming in India. Verify rights and source terms before making this title public.';
- document.getElementById('sourceLink').href=movie.watchUrl||movie.sourceUrl||'#';
- const wrap=document.getElementById('playerFrameWrap');wrap.innerHTML='';
- if(movie.playbackType==='direct-video' && movie.videoUrl){
-  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=movie.videoUrl;v.style.cssText='width:100%;height:100%;background:#000';wrap.appendChild(v);
- }else{
-  const f=document.createElement('iframe');f.title='RealPlay embedded film player';f.src=movie.embedUrl||'about:blank';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='width:100%;height:100%;border:0';wrap.appendChild(f);
- }
- showModal('playerModal')
-}
-function closePlayer(){document.getElementById('playerFrame').src='about:blank';hideModal('playerModal')}
-function showModal(id){document.getElementById(id).classList.add('show')}function hideModal(id){document.getElementById(id).classList.remove('show')}
+    <div class="filters" id="genreFilters"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="emptyState">No titles found. Open Admin to add a movie or series.</div>
+  </main>
 
-const SUPABASE_URL='https://trftkuqdnywxmcebwqjm.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_JD5tZzzHkkhRlj6URsDdJQ_cs1045py';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let currentUser=null,isRealPlayAdmin=false;
-function updateAccount(){
- document.getElementById('accountBtn').textContent=isRealPlayAdmin?'Admin · '+(currentUser?.email||'Account'):'Sign in';
- document.getElementById('notice').textContent=isRealPlayAdmin?'Signed in with Supabase admin authentication.':'Browsing as guest. Catalogue is shared online.';
-}
-document.getElementById('accountBtn').onclick=()=>{if(isRealPlayAdmin){showModal('adminModal');renderAdmin()}else showModal('authModal')};
-async function secureSignIn(){
- const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value,status=document.getElementById('authStatus');
- if(!email||!password){status.textContent='Enter email and password.';return}
- status.textContent='Signing in…';
- const {data,error}=await sb.auth.signInWithPassword({email,password});
- if(error){status.textContent=error.message;return}
- currentUser=data.user;
- const {data:row,error:adminErr}=await sb.from('realplay_admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();
- if(adminErr||!row){await sb.auth.signOut();currentUser=null;isRealPlayAdmin=false;status.textContent='This account is not approved as a RealPlay admin. Check the SQL setup and UID.';updateAccount();return}
- isRealPlayAdmin=true;updateAccount();hideModal('authModal');showModal('adminModal');renderAdmin();
-}
-async function secureSignOut(){await sb.auth.signOut();currentUser=null;isRealPlayAdmin=false;updateAccount();hideModal('adminModal')}
-async function loadSharedMovies(){
- const {data,error}=await sb.from('realplay_movies').select('*').order('created_at',{ascending:false});
- if(error){console.warn('Shared catalogue:',error.message);return}
- const remote=(data||[]).map(r=>({...r.movie_data,id:r.id}));
- const remoteIds=new Set(remote.map(x=>x.id));
- const defaults=titles.filter(t=>!String(t.id).startsWith('custom'));
- titles=[...remote,...defaults.filter(t=>!remoteIds.has(t.id))];
- localStorage.setItem('rp_titles',JSON.stringify(titles));render();
-}
-async function remoteSaveMovie(movie){
- if(!isRealPlayAdmin)throw new Error('Admin sign-in required');
- const {error}=await sb.from('realplay_movies').upsert({id:movie.id,movie_data:movie},{onConflict:'id'});
- if(error)throw error;
-}
-async function remoteDeleteMovie(id){
- if(!isRealPlayAdmin)throw new Error('Admin sign-in required');
- const {error}=await sb.from('realplay_movies').delete().eq('id',id);
- if(error)throw error;
-}
-async function importSourceItem(){
- const field=document.getElementById('importUrl'),status=document.getElementById('importStatus'),btn=document.getElementById('importBtn');
- const raw=field.value.trim();let u;
- try{u=new URL(raw)}catch(e){status.textContent='Enter a valid source page URL.';return}
- btn.disabled=true;status.textContent='Fetching public metadata…';
- try{
-  let item;
-  if(['archive.org','www.archive.org'].includes(u.hostname) && u.pathname.startsWith('/details/')){
-   const identifier=decodeURIComponent(u.pathname.split('/')[2]||'').split('?')[0];
-   if(!identifier)throw new Error('Could not read the Internet Archive identifier.');
-   const res=await fetch('https://archive.org/metadata/'+encodeURIComponent(identifier));
-   if(!res.ok)throw new Error('Internet Archive metadata request failed ('+res.status+').');
-   const data=await res.json(),m=data.metadata||{},files=Array.isArray(data.files)?data.files:[];
-   if(!m.title)throw new Error('This Archive item has no readable title metadata.');
-   const playable=files.find(f=>/\.(mp4|ogv|webm)$/i.test(f.name||'') && !String(f.source||'').includes('metadata'));
-   item={title:m.title,year:(String(m.year||m.date||'').match(/\b(18|19|20)\d{2}\b/)||[])[0]||'',genre:Array.isArray(m.subject)?m.subject.slice(0,2).join(', '):(m.subject||'Classic'),description:String(m.description||'Imported metadata from Internet Archive.').replace(/<[^>]*>/g,' ').slice(0,1200),poster:'https://archive.org/services/img/'+encodeURIComponent(identifier),source:'https://archive.org/details/'+identifier,watch:'https://archive.org/details/'+identifier,embed:playable?'https://archive.org/embed/'+encodeURIComponent(identifier):'',video:'',playbackType:'iframe',sourceType:'Internet Archive',identifier};
-  }else if(u.hostname==='commons.wikimedia.org' && u.pathname.startsWith('/wiki/File:')){
-   const fileTitle=decodeURIComponent(u.pathname.slice('/wiki/'.length)).replace(/_/g,' ');
-   const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&titles='+encodeURIComponent(fileTitle)+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600';
-   const res=await fetch(api);if(!res.ok)throw new Error('Wikimedia Commons metadata request failed ('+res.status+').');
-   const data=await res.json(),pages=data.query&&data.query.pages||{},page=Object.values(pages)[0],info=page&&page.imageinfo&&page.imageinfo[0];
-   if(!info)throw new Error('Commons file metadata was not found.');
-   const meta=info.extmetadata||{},plain=k=>String(meta[k]&&meta[k].value||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim();
-   const video=/\.(mp4|webm|ogv)$/i.test(info.url||'');
-   item={title:page.title.replace(/^File:/,''),year:(plain('Date').match(/\b(18|19|20)\d{2}\b/)||[])[0]||'',genre:'Public media',description:(plain('ImageDescription')||plain('ObjectName')||'Imported from Wikimedia Commons.').slice(0,1200),poster:info.thumburl||info.url,source:u.href,watch:u.href,embed:'',video:video?info.url:'',playbackType:video?'direct-video':'none',sourceType:'Wikimedia Commons',identifier:page.title};
-   if(!video)throw new Error('This Commons file is not a supported video (MP4, WebM or OGV). It may still be used as artwork, but no player link was added.');
-  }else{
-   throw new Error('Supported sources: archive.org/details/… and commons.wikimedia.org/wiki/File:… . Other sites are not imported.');
-  }
-  document.getElementById('aTitle').value=item.title||'';
-  document.getElementById('aYear').value=item.year||'';
-  document.getElementById('aGenre').value=Array.isArray(item.genre)?item.genre.join(', '):(item.genre||'Classic');
-  document.getElementById('aDesc').value=item.description||'';
-  document.getElementById('aPoster').value=item.poster||'';
-  document.getElementById('aVideo').value=item.video||'';
-  document.getElementById('aRights').value='Source item: '+item.source+'. INDIA RIGHTS STATUS: REVIEW REQUIRED. Verify film/video copyright, underlying works, soundtrack, restoration, digital file licence, poster/artwork rights and source terms before publishing or streaming.';
-  window.pendingSourceImport=item;
-  status.textContent='Details loaded: '+item.title+'. '+(item.embed||item.video?'Playable source detected; player link prepared.':'No supported playable video found; details only.')+' Check fields and rights before Add title.';
- }catch(err){status.textContent='Import failed: '+err.message+' If browser access is blocked, use manual fields or a server-side metadata proxy.'}
- finally{btn.disabled=false}
-}
-async function addTitle(){
- let title=document.getElementById('aTitle').value.trim(),rights=document.getElementById('aRights').value.trim();
- if(!title||!rights){alert('Title and rights evidence are required.');return}
- let p=window.pendingSourceImport||null;
- let t={id:editingId||('custom'+Date.now()),title,year:Number(document.getElementById('aYear').value)||'',type:document.getElementById('aType').value,genre:document.getElementById('aGenre').value||'Classic',description:document.getElementById('aDesc').value,poster:document.getElementById('aPoster').value,video:document.getElementById('aVideo').value,videoUrl:p?p.video:(editingId?(titles.find(x=>x.id===editingId)||{}).videoUrl:''),playbackType:p?p.playbackType:(editingId?(titles.find(x=>x.id===editingId)||{}).playbackType:'none'),sourceType:p?p.sourceType:(editingId?(titles.find(x=>x.id===editingId)||{}).sourceType:'Manually added'),rights,sourceUrl:p?p.source:(editingId?(titles.find(x=>x.id===editingId)||{}).sourceUrl:''),watchUrl:p?p.watch:(editingId?(titles.find(x=>x.id===editingId)||{}).watchUrl:''),embedUrl:p?p.embed:(editingId?(titles.find(x=>x.id===editingId)||{}).embedUrl:''),archiveId:p&&p.sourceType==='Internet Archive'?p.identifier:(editingId?(titles.find(x=>x.id===editingId)||{}).archiveId:''),indiaRightsStatus:'Review required'};
- try{await remoteSaveMovie(t);if(editingId){titles=titles.map(x=>x.id===editingId?t:x)}else{titles.unshift(t)}persist();render();renderAdmin();clearAdminForm();alert('Saved to shared RealPlay catalogue.')}catch(e){alert('Online save failed: '+e.message)}
-}
-function clearAdminForm(){['aTitle','aYear','aGenre','aPoster','aDesc','aVideo','aRights','importUrl'].forEach(id=>document.getElementById(id).value='');window.pendingSourceImport=null;editingId=null;document.getElementById('importStatus').textContent='';document.getElementById('saveTitleBtn').textContent='Add title';document.getElementById('cancelEditBtn').classList.add('hidden')}
-function editTitle(id){const t=titles.find(x=>x.id===id);if(!t)return;editingId=id;document.getElementById('aTitle').value=t.title||'';document.getElementById('aYear').value=t.year||'';document.getElementById('aType').value=t.type||'Movie';document.getElementById('aGenre').value=t.genre||'';document.getElementById('aPoster').value=t.poster||'';document.getElementById('aDesc').value=t.description||'';document.getElementById('aVideo').value=t.video||'';document.getElementById('aRights').value=t.rights||'';window.pendingSourceImport=null;document.getElementById('saveTitleBtn').textContent='Save changes';document.getElementById('cancelEditBtn').classList.remove('hidden');document.getElementById('aTitle').scrollIntoView({behavior:'smooth',block:'center'})}
-function cancelEdit(){clearAdminForm()}
-function renderAdmin(){document.getElementById('adminList').innerHTML=titles.filter(t=>!t.id.startsWith('sample')).map(t=>`<div class="admin-item"><span>${esc(t.title)} · ${esc(t.year||'Year n/a')} · ${esc(t.type)}</span><span><button class="outline" onclick="editTitle('${t.id}')">Edit</button> <button class="outline" onclick="deleteTitle('${t.id}')">Delete</button></span></div>`).join('')||'<p class="small">No titles yet.</p>'}
-async function removeDuplicates(){const seen=new Map();let removed=0;const quality=t=>(t.embedUrl?5:0)+(t.videoUrl?4:0)+(t.poster?2:0)+(t.description?1:0)+(t.sourceUrl?1:0);const keep=[];for(const t of titles){const key=[String(t.title||'').trim().toLowerCase().replace(/\s+/g,' '),String(t.year||''),String(t.type||'Movie').toLowerCase()].join('|');if(!seen.has(key)){seen.set(key,t);keep.push(t)}else{const old=seen.get(key);if(quality(t)>quality(old)){const i=keep.findIndex(x=>x.id===old.id);if(i>=0)keep[i]=t;seen.set(key,t)}removed++;watch=watch.filter(x=>x!== (quality(t)>quality(old)?old.id:t.id))}}if(!removed){alert('No exact title/year duplicates found.');return}try{const keepIds=new Set(keep.map(x=>x.id));for(const t of titles){if(String(t.id).startsWith('custom')&&!keepIds.has(t.id))await remoteDeleteMovie(t.id)}titles=keep;persist();render();renderAdmin();alert(removed+' duplicate entr'+(removed===1?'y':'ies')+' removed.')}catch(e){alert('Duplicate cleanup failed: '+e.message)}}
-async function deleteTitle(id){const t=titles.find(x=>x.id===id);if(!t)return;if(!confirm('Delete '+t.title+'?'))return;try{if(String(id).startsWith('custom'))await remoteDeleteMovie(id);titles=titles.filter(x=>x.id!==id);watch=watch.filter(x=>x!==id);persist();render();renderAdmin();if(editingId===id)clearAdminForm()}catch(e){alert('Delete failed: '+e.message)}}
-updateAccount();render();loadSharedMovies();sb.auth.getSession().then(({data})=>{if(data.session){currentUser=data.session.user;sb.from('realplay_admins').select('user_id').eq('user_id',currentUser.id).maybeSingle().then(({data:row})=>{if(row){isRealPlayAdmin=true;updateAccount()}})}});
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+  <div class="notice">Use only content and stream links you are authorized to host or share.</div>
+
+  <footer class="footer">
+    <span>© 2026 RealPlay</span>
+    <span id="syncBadge">Mode: Local / Supabase Ready</span>
+  </footer>
+
+  <!-- Detail & Player Modal -->
+  <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
+    <div class="box">
+      <button class="close" onclick="closeModal('detailModal')">✕</button>
+      <div class="detail" id="detailContent"></div>
+      <div id="playerArea" class="hidden">
+        <div class="playerFrameWrap" id="playerContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal (Direct URL Manual Entry Only — No Internet Archive) -->
+  <div class="modal" id="adminModal" onclick="if(event.target===this)closeModal('adminModal')">
+    <div class="box">
+      <button class="close" onclick="closeModal('adminModal')">✕</button>
+      <div class="eyebrow">CATALOGUE MANAGER</div>
+      <h2 style="font:800 22px Manrope;margin:6px 0 12px">Add / Manage Movies &amp; Series</h2>
+
+      <div class="row" style="margin-bottom:14px">
+        <input class="field" id="sbUrl" placeholder="Supabase Project URL (optional, https://xxxx.supabase.co)">
+        <input class="field" id="sbKey" placeholder="Supabase Anon Key (optional)">
+        <button class="outline" style="align-self:center" onclick="saveSupabaseConfig()">Save &amp; Sync</button>
+      </div>
+
+      <form id="titleForm" onsubmit="handleSaveTitle(event)">
+        <input type="hidden" id="editId">
+        <div class="row">
+          <select class="field" id="tType" onchange="toggleSeriesFields()">
+            <option value="movie">Movie</option>
+            <option value="series">Series</option>
+          </select>
+          <input class="field" id="tTitle" placeholder="Title *" required>
+          <input class="field" id="tYear" type="number" placeholder="Year (e.g. 2026)">
+        </div>
+        <div class="row">
+          <input class="field" id="tGenre" placeholder="Genre (e.g. Action, Drama, Sci-Fi)">
+          <input class="field" id="tPoster" type="url" placeholder="Poster Image URL (https://...)">
+        </div>
+        <input class="field" id="tStreamUrl" type="url" placeholder="Direct Video (.mp4 / .m3u8) or Embed URL (https://...) *" required>
+        <div id="seriesExtra" class="hidden">
+          <input class="field" id="tEpisodeInfo" placeholder="Season / Episode info (e.g. S01E01 — Pilot)">
+        </div>
+        <textarea class="field" id="tDesc" rows="2" placeholder="Short description..."></textarea>
+        <div class="row">
+          <button class="pill" type="submit" id="saveTitleBtn">Save Title</button>
+          <button class="outline" type="button" onclick="resetTitleForm()">Clear Form</button>
+          <button class="outline" type="button" onclick="clearAllTitles()">Delete All Titles</button>
+        </div>
+      </form>
+
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      items: 'realplay_items_v2',
+      watchlist: 'realplay_watchlist_v2',
+      sbUrl: 'realplay_sb_url',
+      sbKey: 'realplay_sb_key'
+    };
+
+    let state = {
+      section: 'all',
+      genre: 'All',
+      items: JSON.parse(localStorage.getItem(STORAGE_KEYS.items) || '[]'),
+      watchlist: JSON.parse(localStorage.getItem(STORAGE_KEYS.watchlist) || '[]')
+    };
+
+    function persistLocal() {
+      localStorage.setItem(STORAGE_KEYS.items, JSON.stringify(state.items));
+      localStorage.setItem(STORAGE_KEYS.watchlist, JSON.stringify(state.watchlist));
+    }
+
+    function saveSupabaseConfig() {
+      localStorage.setItem(STORAGE_KEYS.sbUrl, document.getElementById('sbUrl').value.trim());
+      localStorage.setItem(STORAGE_KEYS.sbKey, document.getElementById('sbKey').value.trim());
+      fetchFromSupabase();
+    }
+
+    async function fetchFromSupabase() {
+      const url = localStorage.getItem(STORAGE_KEYS.sbUrl);
+      const key = localStorage.getItem(STORAGE_KEYS.sbKey);
+      const badge = document.getElementById('syncBadge');
+      if (!url || !key) {
+        badge.textContent = 'Mode: Local Storage (No sample titles)';
+        return;
+      }
+      try {
+        const res = await fetch(`${url}/rest/v1/titles?select=*&order=created_at.desc`, {
+          headers: { apikey: key, Authorization: `Bearer ${key}` }
+        });
+        if (!res.ok) throw new Error('Supabase fetch failed');
+        const rows = await res.json();
+        state.items = rows;
+        persistLocal();
+        badge.textContent = 'Mode: Connected to Supabase';
+        renderAll();
+      } catch (e) {
+        badge.textContent = 'Mode: Local Fallback';
+      }
+    }
+
+    async function syncTitleToSupabase(item) {
+      const url = localStorage.getItem(STORAGE_KEYS.sbUrl);
+      const key = localStorage.getItem(STORAGE_KEYS.sbKey);
+      if (!url || !key) return;
+      await fetch(`${url}/rest/v1/titles`, {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify(item)
+      });
+    }
+
+    async function deleteAllFromSupabase() {
+      const url = localStorage.getItem(STORAGE_KEYS.sbUrl);
+      const key = localStorage.getItem(STORAGE_KEYS.sbKey);
+      if (!url || !key) return;
+      await fetch(`${url}/rest/v1/titles?id=neq.00000000-0000-0000-0000-000000000000`, {
+        method: 'DELETE',
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
+      });
+    }
+
+    function setSection(sec) {
+      state.section = sec;
+      document.querySelectorAll('#mainNav button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sec === sec);
+      });
+      const titles = { all: 'All Titles', movie: 'Movies', series: 'Series', watchlist: 'My List' };
+      document.getElementById('sectionTitle').textContent = titles[sec] || 'All Titles';
+      renderCatalogue();
+    }
+
+    function renderFilters() {
+      const genres = ['All', ...new Set(state.items.map(i => (i.genre || '').trim()).filter(Boolean))];
+      if (!genres.includes(state.genre)) state.genre = 'All';
+      const wrap = document.getElementById('genreFilters');
+      wrap.innerHTML = genres.map(g =>
+        `<button class="chip ${state.genre === g ? 'active' : ''}" onclick="selectGenre('${escapeAttr(g)}')">${escapeHtml(g)}</button>`
+      ).join('');
+    }
+
+    function selectGenre(g) {
+      state.genre = g;
+      renderFilters();
+      renderCatalogue();
+    }
+
+    function renderCatalogue() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      let list = [...state.items];
+
+      if (state.section === 'movie') list = list.filter(i => i.type === 'movie');
+      if (state.section === 'series') list = list.filter(i => i.type === 'series');
+      if (state.section === 'watchlist') list = list.filter(i => state.watchlist.includes(i.id));
+      if (state.genre !== 'All') list = list.filter(i => (i.genre || '').toLowerCase() === state.genre.toLowerCase());
+      if (q) list = list.filter(i =>
+        (i.title || '').toLowerCase().includes(q) ||
+        (i.genre || '').toLowerCase().includes(q)
+      );
+
+      document.getElementById('resultCount').textContent = `${list.length} ${list.length === 1 ? 'TITLE' : 'TITLES'}`;
+      document.getElementById('statusLine').textContent = state.items.length
+        ? `${state.items.length} title(s) available in catalogue.`
+        : 'Catalogue empty — add titles from Admin.';
+
+      const grid = document.getElementById('grid');
+      const empty = document.getElementById('emptyState');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(item => {
+        const saved = state.watchlist.includes(item.id);
+        return `
+          <div class="card" onclick="openDetail('${item.id}')">
+            <div class="poster">
+              <div class="fallback">${escapeHtml((item.title || 'RP').slice(0, 12))}</div>
+              ${item.poster_url ? `<img src="${escapeAttr(item.poster_url)}" alt="${escapeAttr(item.title)}" onerror="this.remove()">` : ''}
+              <span class="tag">${escapeHtml(item.type || 'movie')}</span>
+              <button class="save" title="Watchlist" onclick="event.stopPropagation();toggleWatchlist('${item.id}')">${saved ? '✓' : '+'}</button>
+            </div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <div class="meta">${escapeHtml(item.year || '')}${item.genre ? ' • ' + escapeHtml(item.genre) : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWatchlist(id) {
+      if (state.watchlist.includes(id)) {
+        state.watchlist = state.watchlist.filter(x => x !== id);
+      } else {
+        state.watchlist.push(id);
+      }
+      persistLocal();
+      renderCatalogue();
+    }
+
+    function openDetail(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      const saved = state.watchlist.includes(item.id);
+      document.getElementById('detailContent').innerHTML = `
+        <img src="${escapeAttr(item.poster_url || '')}" alt="${escapeAttr(item.title)}" onerror="this.style.display='none'">
+        <div>
+          <div class="eyebrow">${escapeHtml((item.type || 'movie').toUpperCase())}${item.episode_info ? ' • ' + escapeHtml(item.episode_info) : ''}</div>
+          <h2>${escapeHtml(item.title)}</h2>
+          <div class="small">${escapeHtml(item.year || '')} ${item.genre ? '• ' + escapeHtml(item.genre) : ''}</div>
+          <p>${escapeHtml(item.description || 'No description added.')}</p>
+          <div class="buttons">
+            <button class="pill" onclick="playStream('${escapeAttr(item.stream_url || '')}')">▶ Watch now</button>
+            <button class="outline" onclick="toggleWatchlist('${item.id}');openDetail('${item.id}')">${saved ? '✓ In My List' : '+ My List'}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('playerArea').classList.add('hidden');
+      document.getElementById('playerContainer').innerHTML = '';
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    function playStream(url) {
+      if (!url) return alert('No stream URL configured for this title.');
+      const container = document.getElementById('playerContainer');
+      const isDirectVideo = /\.(mp4|webm|ogg)(\?|#|$)/i.test(url);
+      if (isDirectVideo) {
+        container.innerHTML = `<video src="${escapeAttr(url)}" controls autoplay playsinline></video>`;
+      } else {
+        container.innerHTML = `<iframe src="${escapeAttr(url)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      }
+      document.getElementById('playerArea').classList.remove('hidden');
+    }
+
+    function openAdminModal() {
+      document.getElementById('sbUrl').value = localStorage.getItem(STORAGE_KEYS.sbUrl) || '';
+      document.getElementById('sbKey').value = localStorage.getItem(STORAGE_KEYS.sbKey) || '';
+      renderAdminList();
+      document.getElementById('adminModal').classList.add('show');
+    }
+
+    function closeModal(id) {
+      if (id === 'detailModal') {
+        document.getElementById('playerContainer').innerHTML = '';
+      }
+      document.getElementById(id).classList.remove('show');
+    }
+
+    function toggleSeriesFields() {
+      const isSeries = document.getElementById('tType').value === 'series';
+      document.getElementById('seriesExtra').classList.toggle('hidden', !isSeries);
+    }
+
+    function resetTitleForm() {
+      document.getElementById('titleForm').reset();
+      document.getElementById('editId').value = '';
+      toggleSeriesFields();
+    }
+
+    async function handleSaveTitle(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const record = {
+        id: editId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+        type: document.getElementById('tType').value,
+        title: document.getElementById('tTitle').value.trim(),
+        year: document.getElementById('tYear').value ? Number(document.getElementById('tYear').value) : null,
+        genre: document.getElementById('tGenre').value.trim(),
+        poster_url: document.getElementById('tPoster').value.trim(),
+        stream_url: document.getElementById('tStreamUrl').value.trim(),
+        episode_info: document.getElementById('tEpisodeInfo').value.trim(),
+        description: document.getElementById('tDesc').value.trim(),
+        created_at: new Date().toISOString()
+      };
+
+      if (editId) {
+        state.items = state.items.map(i => i.id === editId ? record : i);
+      } else {
+        state.items.unshift(record);
+      }
+
+      persistLocal();
+      await syncTitleToSupabase(record);
+      resetTitleForm();
+      renderAll();
+      renderAdminList();
+    }
+
+    function editTitle(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editId').value = item.id;
+      document.getElementById('tType').value = item.type || 'movie';
+      document.getElementById('tTitle').value = item.title || '';
+      document.getElementById('tYear').value = item.year || '';
+      document.getElementById('tGenre').value = item.genre || '';
+      document.getElementById('tPoster').value = item.poster_url || '';
+      document.getElementById('tStreamUrl').value = item.stream_url || '';
+      document.getElementById('tEpisodeInfo').value = item.episode_info || '';
+      document.getElementById('tDesc').value = item.description || '';
+      toggleSeriesFields();
+    }
+
+    function deleteTitle(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      state.watchlist = state.watchlist.filter(x => x !== id);
+      persistLocal();
+      renderAll();
+      renderAdminList();
+    }
+
+    async function clearAllTitles() {
+      state.items = [];
+      state.watchlist = [];
+      persistLocal();
+      await deleteAllFromSupabase();
+      renderAll();
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const el = document.getElementById('adminList');
+      if (!state.items.length) {
+        el.innerHTML = '<div class="small">No titles in catalogue yet.</div>';
+        return;
+      }
+      el.innerHTML = state.items.map(i => `
+        <div class="admin-item">
+          <div>
+            <strong>${escapeHtml(i.title)}</strong>
+            <span class="small">(${escapeHtml(i.type)})</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="outline" onclick="editTitle('${i.id}')">Edit</button>
+            <button class="outline" onclick="deleteTitle('${i.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(s = '') {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeAttr(s = '') {
+      return escapeHtml(s).replace(/`/g, '&#96;');
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderCatalogue();
+    }
+
+    renderAll();
+    fetchFromSupabase();
+  </script>
+</body>
+</html>
