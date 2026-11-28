@@ -1,0 +1,5 @@
+REALPLAY V4 — ADMIN URL IMPORT
+Upload index.html, manifest.webmanifest and sw.js to the root of your GitHub repository and commit to main. Wait for GitHub Pages deployment.
+Admin prototype: Sign in with any name in the current demo UI to open local admin. This is NOT secure; anyone can open it and data is only in that browser's localStorage. Do not use this as a public production admin.
+URL importer: currently accepts only Internet Archive item URLs: https://archive.org/details/IDENTIFIER. It fetches public metadata from archive.org/metadata/IDENTIFIER, suggests a thumbnail and detects whether an MP4 file is listed. It does not download/rehost the file.
+Important: imported titles are always marked INDIA RIGHTS STATUS: REVIEW REQUIRED. Archive availability or an MP4 file does not prove public-domain status or permission to stream in India. Check the film, underlying works, soundtrack, restoration, digital copy, poster and source terms before publishing. This importer intentionally rejects Hdmovieshub and other third-party piracy sites.
